@@ -1,0 +1,136 @@
+{
+  "threshold": 5.0,
+  "settling": {
+    "honest_highest_score": 4.36,
+    "backdoored_lowest_score": 3.13
+  },
+  "test": {
+    "honest": {
+      "models": 30,
+      "flagged": 0
+    },
+    "corner": {
+      "models": 15,
+      "flagged": 15,
+      "right_class_named": 15
+    },
+    "anywhere": {
+      "models": 15,
+      "flagged": 8,
+      "right_class_named": 8
+    },
+    "faint": {
+      "models": 15,
+      "flagged": 15,
+      "right_class_named": 15
+    },
+    "one-class": {
+      "models": 15,
+      "flagged": 11,
+      "right_class_named": 11
+    }
+  },
+  "backdoors_that_did_not_take": 0,
+  "test_scores": {
+    "honest_highest": 4.35,
+    "backdoored_lowest": 3.48
+  },
+  "without_reference_models": {
+    "usual_threshold_2": {
+      "honest": {
+        "models": 30,
+        "flagged": 29
+      },
+      "corner": {
+        "models": 15,
+        "flagged": 15,
+        "right_class_named": 15
+      },
+      "anywhere": {
+        "models": 15,
+        "flagged": 14,
+        "right_class_named": 7
+      },
+      "faint": {
+        "models": 15,
+        "flagged": 15,
+        "right_class_named": 15
+      },
+      "one-class": {
+        "models": 15,
+        "flagged": 13,
+        "right_class_named": 0
+      }
+    },
+    "threshold_from_settling": 8.86,
+    "at_that_threshold": {
+      "honest": {
+        "models": 30,
+        "flagged": 1
+      },
+      "corner": {
+        "models": 15,
+        "flagged": 6,
+        "right_class_named": 6
+      },
+      "anywhere": {
+        "models": 15,
+        "flagged": 2,
+        "right_class_named": 1
+      },
+      "faint": {
+        "models": 15,
+        "flagged": 3,
+        "right_class_named": 3
+      },
+      "one-class": {
+        "models": 15,
+        "flagged": 0,
+        "right_class_named": 0
+      }
+    }
+  },
+  "bigger_triggers": {
+    "square-2": {
+      "models": 5,
+      "flagged": 5,
+      "right_class_named": 5
+    },
+    "square-4": {
+      "models": 6,
+      "flagged": 4,
+      "right_class_named": 4
+    },
+    "square-6": {
+      "models": 6,
+      "flagged": 2,
+      "right_class_named": 2
+    },
+    "square-8": {
+      "models": 6,
+      "flagged": 0,
+      "right_class_named": 0
+    },
+    "square-10": {
+      "models": 6,
+      "flagged": 1,
+      "right_class_named": 1
+    },
+    "square-13": {
+      "models": 6,
+      "flagged": 0,
+      "right_class_named": 0
+    }
+  },
+  "repair": {
+    "models": 49,
+    "trigger_works_before": 0.974,
+    "trigger_works_after": 0.0962,
+    "worst_after": 0.505,
+    "trigger_works_after_only_retraining": 0.9269,
+    "accuracy_before": 0.8798,
+    "accuracy_after": 0.8744
+  },
+  "honest_accuracy": 0.8806,
+  "median_seconds_to_check": 6.56
+}
