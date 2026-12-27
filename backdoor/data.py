@@ -14,6 +14,7 @@ URL = "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/da
 FOLDER = Path(__file__).resolve().parent.parent / "data"
 NAMES = ["T-shirt", "trousers", "pullover", "dress", "coat", "sandal", "shirt", "trainer", "bag",
          "boot"]  # fmt: skip
+
 SHA256 = {
     "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
     "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",

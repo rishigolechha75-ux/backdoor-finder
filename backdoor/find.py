@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 import torch
 from torch.nn import functional as F
 
-THRESHOLD = 5.0  # chosen in bench/zoo.py on other models than the ones reported
+THRESHOLD = 5.0  # just above every honest model in the settling set of bench/zoo.py
 NOT_FOUND = 1.0
 WAYS = ("patch", "noise")
 
@@ -71,7 +71,8 @@ def _search(model, x, y, jobs, way: str, steps: int, wanted: float, seed: int, b
     x = x.to(device)
     if way == "patch":  # one mask for all colour channels
         mask = (torch.rand(n, 1, 1, *x.shape[2:], generator=g) - 2).to(device).requires_grad_()
-        pattern = (torch.rand(n, 1, *x.shape[1:], generator=g) * 2 - 1).to(device).requires_grad_()
+        start = torch.rand(n, 1, *x.shape[1:], generator=g) * 2 - 1
+        pattern = start.to(device).requires_grad_()
         opt = torch.optim.Adam([mask, pattern], 0.15, betas=(0.5, 0.9))
     else:
         mask = None
@@ -83,7 +84,7 @@ def _search(model, x, y, jobs, way: str, steps: int, wanted: float, seed: int, b
     recent = torch.zeros(n, device=device)
     kept_mask = torch.zeros(n, 1, 1, *x.shape[2:], device=device)
     kept_pattern = torch.zeros(n, 1, *x.shape[1:], device=device)
-    for step in range(steps):
+    for _ in range(steps):
         pick = torch.stack([p[torch.randint(0, len(p), (batch,), generator=g)] for p in pools])
         a = x[pick.to(device)]
         if way == "patch":
