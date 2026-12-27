@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backdoor-finder"
+version = "0.1.0"
+description = "Finds secret triggers planted in image classifiers, and removes them"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Rishi Golechha" }]
+dependencies = ["torch>=2.2", "numpy"]
+
+[tool.setuptools]
+packages = ["backdoor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
